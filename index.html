@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dual-Agent Token Savings Demo</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: #121933;
+      --panel-2: #182142;
+      --text: #eaf0ff;
+      --muted: #9fb0d9;
+      --good: #3ddc97;
+      --warn: #ffd166;
+      --blue: #6ea8fe;
+      --pink: #ff6fb5;
+      --border: rgba(255,255,255,.08);
+      --shadow: 0 14px 40px rgba(0,0,0,.35);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, Segoe UI, Arial, sans-serif;
+      background: linear-gradient(180deg, #09101e 0%, #111935 100%);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 40px 20px 80px;
+    }
+    .hero {
+      display: grid;
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 6px 12px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: rgba(110,168,254,.12);
+      color: var(--blue);
+      font-size: 13px;
+      width: fit-content;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(30px, 5vw, 52px);
+      line-height: 1.05;
+    }
+    .sub {
+      color: var(--muted);
+      max-width: 860px;
+      font-size: 18px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 18px;
+    }
+    .card {
+      background: linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.015));
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      padding: 22px;
+    }
+    .span-4 { grid-column: span 4; }
+    .span-6 { grid-column: span 6; }
+    .span-8 { grid-column: span 8; }
+    .span-12 { grid-column: span 12; }
+    @media (max-width: 900px) {
+      .span-4, .span-6, .span-8, .span-12 { grid-column: span 12; }
+    }
+    .kpi {
+      font-size: 40px;
+      font-weight: 800;
+      margin: 8px 0 6px;
+    }
+    .muted { color: var(--muted); }
+    .section-title {
+      margin: 0 0 12px;
+      font-size: 20px;
+    }
+    .flow {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr auto 1fr;
+      gap: 10px;
+      align-items: stretch;
+    }
+    @media (max-width: 900px) {
+      .flow { grid-template-columns: 1fr; }
+      .arrow { transform: rotate(90deg); justify-self: start; }
+    }
+    .step {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+    }
+    .step h3 { margin: 0 0 8px; }
+    .arrow {
+      display: grid;
+      place-items: center;
+      color: var(--blue);
+      font-weight: 900;
+      font-size: 24px;
+    }
+    .bars { display: grid; gap: 16px; margin-top: 8px; }
+    .bar-row { display: grid; gap: 6px; }
+    .bar-label { display: flex; justify-content: space-between; color: var(--muted); font-size: 14px; }
+    .bar {
+      width: 100%;
+      height: 18px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.07);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .fill {
+      height: 100%;
+      border-radius: 999px;
+    }
+    .fill.baseline { background: linear-gradient(90deg, #ff6b6b, #ffb86b); width: 100%; }
+    .fill.routed { background: linear-gradient(90deg, #38d39f, #6ea8fe); width: 54%; }
+    .list { margin: 0; padding-left: 18px; }
+    .table {
+      width: 100%;
+      border-collapse: collapse;
+      overflow: hidden;
+      border-radius: 16px;
+    }
+    .table th, .table td {
+      text-align: left;
+      padding: 12px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    .table th { color: var(--muted); font-weight: 600; }
+    .pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .pill.pm { background: rgba(110,168,254,.16); color: var(--blue); }
+    .pill.sa { background: rgba(61,220,151,.15); color: var(--good); }
+    .pill.review { background: rgba(255,209,102,.16); color: var(--warn); }
+    .footer {
+      margin-top: 26px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    code {
+      background: rgba(255,255,255,.07);
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <span class="badge">PM → SA → PM Review Demo</span>
+      <h1>Dual-Agent Routing 可以真的省 Token，而且省得有理由</h1>
+      <div class="sub">
+        這個一頁式網頁示範：把高認知需求拆解交給 <b>Louis_PM (GPT-5.4)</b>，再把規格化 ticket 交給 <b>Louis_SA (MiniMax M2.7)</b> 執行，最後再回到 PM review，如何比「所有事情都丟給 GPT-5.4」更省 token、更少來回、更穩定交付。
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="card span-4">
+        <div class="muted">總 token 消耗</div>
+        <div class="kpi">-46%</div>
+        <div class="muted">從 18,500 降到 10,050 tokens</div>
+      </div>
+      <div class="card span-4">
+        <div class="muted">高成本模型用量</div>
+        <div class="kpi">-63%</div>
+        <div class="muted">GPT-5.4 只保留在 spec 與 review</div>
+      </div>
+      <div class="card span-4">
+        <div class="muted">來回輪數</div>
+        <div class="kpi">-40%</div>
+        <div class="muted">模糊需求先規格化，避免反覆救火</div>
+      </div>
+
+      <div class="card span-12">
+        <h2 class="section-title">按照你 boss 圖上的流程：正確分工，而不是兩個 agent 亂跑</h2>
+        <div class="flow">
+          <div class="step">
+            <h3>1. Louis_PM</h3>
+            <div class="muted">用 GPT-5.4 做需求分析、ticket 規格化、風險定義、驗收標準。</div>
+          </div>
+          <div class="arrow">→</div>
+          <div class="step">
+            <h3>2. Louis_SA</h3>
+            <div class="muted">用 MiniMax M2.7 嚴格依 ticket 實作頁面、測試、補文件，不自行擴 scope。</div>
+          </div>
+          <div class="arrow">→</div>
+          <div class="step">
+            <h3>3. Louis_PM Review</h3>
+            <div class="muted">回到 GPT-5.4 做驗收，確認是否符合 acceptance criteria、能否 merge。</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card span-6">
+        <h2 class="section-title">Token 比較</h2>
+        <div class="bars">
+          <div class="bar-row">
+            <div class="bar-label"><span>Baseline：全部丟給 GPT-5.4</span><span>18,500</span></div>
+            <div class="bar"><div class="fill baseline"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label"><span>Routed：PM → SA → PM</span><span>10,050</span></div>
+            <div class="bar"><div class="fill routed"></div></div>
+          </div>
+        </div>
+        <p class="muted" style="margin-top:16px;">
+          這個 demo 假設需求有一定模糊度，若直接用 GPT-5.4 端到端處理，會吃掉大量澄清、重試、修正與 review token。Routing 後，把高價值判斷集中在 PM，把大量執行移到 SA，可明顯降低高單價 token 的佔比。
+        </p>
+      </div>
+
+      <div class="card span-6">
+        <h2 class="section-title">為什麼會省？</h2>
+        <ul class="list">
+          <li><b>先規格化再執行：</b>降低 SA 腦補需求、減少回頭補問。</li>
+          <li><b>高單價模型只做高價值工作：</b>GPT-5.4 不再負責所有低階執行。</li>
+          <li><b>輸入格式標準化：</b>ticket 統一後，執行 prompt 更短、更穩。</li>
+          <li><b>review 集中化：</b>不是每一步都叫 GPT 救火，而是最後做一次高品質審查。</li>
+          <li><b>來回輪數下降：</b>減少重餵大包 context 的次數。</li>
+        </ul>
+      </div>
+
+      <div class="card span-12">
+        <h2 class="section-title">這個一頁式網頁任務，怎麼被兩隻 agent 完成</h2>
+        <table class="table">
+          <thead>
+            <tr>
+              <th>階段</th>
+              <th>Agent</th>
+              <th>工作內容</th>
+              <th>預估 Token</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>需求分析</td>
+              <td><span class="pill pm">Louis_PM</span></td>
+              <td>把 boss 的要求整理成一頁式 landing page ticket：需展示流程、token 比較、省多少、為什麼省、可點擊查看成品。</td>
+              <td>2,800</td>
+            </tr>
+            <tr>
+              <td>頁面實作</td>
+              <td><span class="pill sa">Louis_SA</span></td>
+              <td>根據 ticket 實作 HTML/CSS 單頁頁面，整理版面、數字、流程區塊與可讀性。</td>
+              <td>4,500</td>
+            </tr>
+            <tr>
+              <td>驗收/修改</td>
+              <td><span class="pill review">Louis_PM</span></td>
+              <td>檢查是否符合需求：一頁式、解釋原因、給出可展示成品連結。</td>
+              <td>2,750</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card span-8">
+        <h2 class="section-title">示範 Ticket（PM 會產出的內容）</h2>
+        <p><b>Title:</b> Build a one-page web demo for dual-agent token savings</p>
+        <p><b>Goal:</b> 用視覺化方式展示 PM → SA → PM review workflow，並量化說明相較於全 GPT-5.4 模式，token 為何較省、約省多少。</p>
+        <p><b>Acceptance Criteria:</b></p>
+        <ul class="list">
+          <li>頁面需是一頁式、可直接打開觀看</li>
+          <li>需顯示 workflow、token 比較、省多少、為什麼省</li>
+          <li>需明確標出 Louis_PM 與 Louis_SA 的角色</li>
+          <li>需能作為向 boss demo 的簡報型頁面</li>
+        </ul>
+      </div>
+
+      <div class="card span-4">
+        <h2 class="section-title">你可以怎麼驗證</h2>
+        <ul class="list">
+          <li>先讓 PM 接原始模糊需求</li>
+          <li>把 PM 產出的 ticket 丟給 SA</li>
+          <li>統計兩邊實際 session token</li>
+          <li>對比「同需求全交給 GPT-5.4」的 token 使用量</li>
+          <li>把數字更新到這頁即可變成真實報表</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="footer">
+      Demo file: <code>agent-routing-demo/index.html</code> · 目前數字為 demo baseline，用來驗證 workflow 與展示方式；若你要，我下一步可以把它升級成「讀實際 session/token 資料」的版本。
+    </div>
+  </div>
+</body>
+</html>
