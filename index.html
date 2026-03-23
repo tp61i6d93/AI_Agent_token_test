@@ -3,87 +3,173 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dual-Agent Token Savings Demo</title>
+  <title>AI Agent Token Cost Dashboard</title>
   <style>
     :root {
-      --bg: #0b1020;
-      --panel: #121933;
-      --panel-2: #182142;
-      --text: #eaf0ff;
-      --muted: #9fb0d9;
-      --good: #3ddc97;
-      --warn: #ffd166;
-      --blue: #6ea8fe;
-      --pink: #ff6fb5;
-      --border: rgba(255,255,255,.08);
-      --shadow: 0 14px 40px rgba(0,0,0,.35);
+      --bg: #08101f;
+      --panel: #101a30;
+      --panel-2: #16233f;
+      --text: #eef4ff;
+      --muted: #a8b7d8;
+      --line: rgba(255,255,255,.1);
+      --blue: #7db3ff;
+      --green: #44d19f;
+      --yellow: #ffd166;
+      --red: #ff7b7b;
+      --shadow: 0 16px 50px rgba(0,0,0,.28);
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
       font-family: Inter, Segoe UI, Arial, sans-serif;
-      background: linear-gradient(180deg, #09101e 0%, #111935 100%);
+      background: linear-gradient(180deg, #08101f 0%, #0f1930 100%);
       color: var(--text);
-      line-height: 1.55;
+      line-height: 1.5;
     }
     .wrap {
-      max-width: 1180px;
+      max-width: 1280px;
       margin: 0 auto;
-      padding: 40px 20px 80px;
+      padding: 32px 18px 72px;
+    }
+    .hero, .card {
+      background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
     }
     .hero {
-      display: grid;
-      gap: 18px;
-      margin-bottom: 28px;
+      padding: 28px;
+      margin-bottom: 20px;
     }
     .badge {
       display: inline-block;
       padding: 6px 12px;
-      border: 1px solid var(--border);
       border-radius: 999px;
-      background: rgba(110,168,254,.12);
+      font-size: 12px;
+      border: 1px solid var(--line);
       color: var(--blue);
-      font-size: 13px;
-      width: fit-content;
+      background: rgba(125,179,255,.12);
+      margin-bottom: 12px;
     }
     h1 {
-      margin: 0;
-      font-size: clamp(30px, 5vw, 52px);
-      line-height: 1.05;
+      margin: 0 0 10px;
+      font-size: clamp(28px, 5vw, 48px);
+      line-height: 1.08;
     }
     .sub {
       color: var(--muted);
-      max-width: 860px;
-      font-size: 18px;
+      max-width: 900px;
+      font-size: 17px;
     }
     .grid {
       display: grid;
       grid-template-columns: repeat(12, 1fr);
       gap: 18px;
     }
-    .card {
-      background: linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.015));
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      box-shadow: var(--shadow);
-      padding: 22px;
-    }
+    .card { padding: 22px; }
+    .span-3 { grid-column: span 3; }
     .span-4 { grid-column: span 4; }
+    .span-5 { grid-column: span 5; }
     .span-6 { grid-column: span 6; }
+    .span-7 { grid-column: span 7; }
     .span-8 { grid-column: span 8; }
     .span-12 { grid-column: span 12; }
-    @media (max-width: 900px) {
-      .span-4, .span-6, .span-8, .span-12 { grid-column: span 12; }
+    @media (max-width: 980px) {
+      .span-3,.span-4,.span-5,.span-6,.span-7,.span-8,.span-12 { grid-column: span 12; }
     }
-    .kpi {
-      font-size: 40px;
-      font-weight: 800;
-      margin: 8px 0 6px;
+    h2 {
+      margin: 0 0 14px;
+      font-size: 20px;
     }
     .muted { color: var(--muted); }
-    .section-title {
-      margin: 0 0 12px;
-      font-size: 20px;
+    .kpi-label { color: var(--muted); font-size: 14px; }
+    .kpi-value {
+      font-size: 34px;
+      font-weight: 800;
+      margin: 8px 0 4px;
+    }
+    .good { color: var(--green); }
+    .warn { color: var(--yellow); }
+    .bad { color: var(--red); }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 740px) {
+      .form-grid { grid-template-columns: 1fr; }
+    }
+    label {
+      display: block;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.04);
+      color: var(--text);
+      outline: none;
+    }
+    input::placeholder { color: #8392b4; }
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+    button {
+      border: 0;
+      border-radius: 12px;
+      padding: 11px 16px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+    .primary { background: var(--blue); color: #08101f; }
+    .secondary { background: rgba(255,255,255,.08); color: var(--text); border: 1px solid var(--line); }
+    .danger { background: rgba(255,123,123,.18); color: #ffd9d9; border: 1px solid rgba(255,123,123,.28); }
+    .bar-wrap { display: grid; gap: 14px; }
+    .bar-label { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; color: var(--muted); }
+    .bar {
+      width: 100%;
+      height: 18px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: rgba(255,255,255,.07);
+      border: 1px solid var(--line);
+    }
+    .fill { height: 100%; border-radius: 999px; }
+    .fill-normal { background: linear-gradient(90deg, #41d49c, #75b8ff); }
+    .fill-pm { background: linear-gradient(90deg, #ff8a7a, #ffd166); }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    th, td {
+      text-align: left;
+      padding: 12px 10px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+    th { color: var(--muted); font-weight: 600; }
+    .table-wrap { overflow-x: auto; }
+    .pill {
+      display: inline-block;
+      padding: 5px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: rgba(255,255,255,.08);
+      border: 1px solid var(--line);
+    }
+    .footer-note {
+      margin-top: 14px;
+      font-size: 13px;
+      color: var(--muted);
     }
     .flow {
       display: grid;
@@ -91,214 +177,401 @@
       gap: 10px;
       align-items: stretch;
     }
-    @media (max-width: 900px) {
-      .flow { grid-template-columns: 1fr; }
-      .arrow { transform: rotate(90deg); justify-self: start; }
-    }
     .step {
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      border-radius: 16px;
       padding: 16px;
+      border-radius: 16px;
+      background: var(--panel-2);
+      border: 1px solid var(--line);
     }
-    .step h3 { margin: 0 0 8px; }
     .arrow {
       display: grid;
       place-items: center;
       color: var(--blue);
-      font-weight: 900;
-      font-size: 24px;
+      font-size: 22px;
+      font-weight: 800;
     }
-    .bars { display: grid; gap: 16px; margin-top: 8px; }
-    .bar-row { display: grid; gap: 6px; }
-    .bar-label { display: flex; justify-content: space-between; color: var(--muted); font-size: 14px; }
-    .bar {
-      width: 100%;
-      height: 18px;
-      border-radius: 999px;
-      background: rgba(255,255,255,.07);
-      overflow: hidden;
-      border: 1px solid var(--border);
-    }
-    .fill {
-      height: 100%;
-      border-radius: 999px;
-    }
-    .fill.baseline { background: linear-gradient(90deg, #ff6b6b, #ffb86b); width: 100%; }
-    .fill.routed { background: linear-gradient(90deg, #38d39f, #6ea8fe); width: 54%; }
-    .list { margin: 0; padding-left: 18px; }
-    .table {
-      width: 100%;
-      border-collapse: collapse;
-      overflow: hidden;
-      border-radius: 16px;
-    }
-    .table th, .table td {
-      text-align: left;
-      padding: 12px 10px;
-      border-bottom: 1px solid var(--border);
-      vertical-align: top;
-    }
-    .table th { color: var(--muted); font-weight: 600; }
-    .pill {
-      display: inline-block;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-    }
-    .pill.pm { background: rgba(110,168,254,.16); color: var(--blue); }
-    .pill.sa { background: rgba(61,220,151,.15); color: var(--good); }
-    .pill.review { background: rgba(255,209,102,.16); color: var(--warn); }
-    .footer {
-      margin-top: 26px;
-      color: var(--muted);
-      font-size: 13px;
-    }
-    code {
-      background: rgba(255,255,255,.07);
-      padding: 2px 6px;
-      border-radius: 6px;
+    @media (max-width: 980px) {
+      .flow { grid-template-columns: 1fr; }
+      .arrow { transform: rotate(90deg); justify-self: start; }
     }
   </style>
 </head>
 <body>
   <div class="wrap">
     <section class="hero">
-      <span class="badge">PM → SA → PM Review Demo</span>
-      <h1>Dual-Agent Routing 可以真的省 Token，而且省得有理由</h1>
+      <div class="badge">Louis_PM Token / Cost Comparison</div>
+      <h1>一頁式 Token 成本比較儀表板</h1>
       <div class="sub">
-        這個一頁式網頁示範：把高認知需求拆解交給 <b>Louis_PM (GPT-5.4)</b>，再把規格化 ticket 交給 <b>Louis_SA (MiniMax M2.7)</b> 執行，最後再回到 PM review，如何比「所有事情都丟給 GPT-5.4」更省 token、更少來回、更穩定交付。
+        這個頁面用來記錄每次任務的 token 使用量，直接比較：<b>正常流程（Louis_PM 規格 + 執行 agent）</b> 與 <b>全部都由 Louis_PM 開發</b> 時，會多花多少 token 與價格。資料自動保存在瀏覽器，不用後端就能 demo。
       </div>
     </section>
 
     <section class="grid">
-      <div class="card span-4">
-        <div class="muted">總 token 消耗</div>
-        <div class="kpi">-46%</div>
-        <div class="muted">從 18,500 降到 10,050 tokens</div>
+      <div class="card span-3">
+        <div class="kpi-label">累計正常流程 tokens</div>
+        <div class="kpi-value" id="totalNormalTokens">0</div>
+        <div class="muted">Louis_PM + 執行 agent</div>
       </div>
-      <div class="card span-4">
-        <div class="muted">高成本模型用量</div>
-        <div class="kpi">-63%</div>
-        <div class="muted">GPT-5.4 只保留在 spec 與 review</div>
+      <div class="card span-3">
+        <div class="kpi-label">累計 Louis_PM-only tokens</div>
+        <div class="kpi-value" id="totalPmTokens">0</div>
+        <div class="muted">全部都由 Louis_PM 開發</div>
       </div>
-      <div class="card span-4">
-        <div class="muted">來回輪數</div>
-        <div class="kpi">-40%</div>
-        <div class="muted">模糊需求先規格化，避免反覆救火</div>
+      <div class="card span-3">
+        <div class="kpi-label">多花 token</div>
+        <div class="kpi-value warn" id="extraTokens">0</div>
+        <div class="muted">Louis_PM-only - 正常流程</div>
+      </div>
+      <div class="card span-3">
+        <div class="kpi-label">多花價格</div>
+        <div class="kpi-value warn" id="extraCost">$0.00</div>
+        <div class="muted">依你輸入的每 1K token 單價計算</div>
+      </div>
+
+      <div class="card span-7">
+        <h2>新增 / 編輯紀錄</h2>
+        <div class="form-grid">
+          <div>
+            <label for="taskName">Task 名稱</label>
+            <input id="taskName" placeholder="例如：做一頁式 landing page" />
+          </div>
+          <div>
+            <label for="pricePer1k">單價（每 1K tokens, USD）</label>
+            <input id="pricePer1k" type="number" min="0" step="0.0001" placeholder="例如：0.03" />
+          </div>
+          <div>
+            <label for="normalInput">正常流程 input tokens</label>
+            <input id="normalInput" type="number" min="0" step="1" placeholder="0" />
+          </div>
+          <div>
+            <label for="normalOutput">正常流程 output tokens</label>
+            <input id="normalOutput" type="number" min="0" step="1" placeholder="0" />
+          </div>
+          <div>
+            <label for="pmInput">Louis_PM-only input tokens</label>
+            <input id="pmInput" type="number" min="0" step="1" placeholder="0" />
+          </div>
+          <div>
+            <label for="pmOutput">Louis_PM-only output tokens</label>
+            <input id="pmOutput" type="number" min="0" step="1" placeholder="0" />
+          </div>
+        </div>
+        <div class="actions">
+          <button class="primary" id="saveBtn">新增紀錄</button>
+          <button class="secondary" id="seedBtn">載入 demo 資料</button>
+          <button class="secondary" id="exportBtn">匯出 JSON</button>
+          <button class="danger" id="clearBtn">清空全部資料</button>
+        </div>
+        <div class="footer-note">
+          建議紀錄方式：每次任務都填入兩組數字，一組是正常流程，一組是假設整個任務都由 Louis_PM 完成的 token 使用量。
+        </div>
+      </div>
+
+      <div class="card span-5">
+        <h2>視覺化比較</h2>
+        <div class="bar-wrap">
+          <div>
+            <div class="bar-label"><span>正常流程</span><span id="normalBarLabel">0</span></div>
+            <div class="bar"><div class="fill fill-normal" id="normalBar" style="width:0%"></div></div>
+          </div>
+          <div>
+            <div class="bar-label"><span>Louis_PM-only</span><span id="pmBarLabel">0</span></div>
+            <div class="bar"><div class="fill fill-pm" id="pmBar" style="width:0%"></div></div>
+          </div>
+        </div>
+        <div class="footer-note" id="summaryText">
+          尚無資料，請先新增紀錄或載入 demo 資料。
+        </div>
       </div>
 
       <div class="card span-12">
-        <h2 class="section-title">按照你 boss 圖上的流程：正確分工，而不是兩個 agent 亂跑</h2>
+        <h2>流程假設</h2>
         <div class="flow">
           <div class="step">
-            <h3>1. Louis_PM</h3>
-            <div class="muted">用 GPT-5.4 做需求分析、ticket 規格化、風險定義、驗收標準。</div>
+            <strong>1. Louis_PM</strong>
+            <div class="muted">先整理需求、定義 scope、寫 ticket 與 acceptance criteria。</div>
           </div>
           <div class="arrow">→</div>
           <div class="step">
-            <h3>2. Louis_SA</h3>
-            <div class="muted">用 MiniMax M2.7 嚴格依 ticket 實作頁面、測試、補文件，不自行擴 scope。</div>
+            <strong>2. 執行 agent</strong>
+            <div class="muted">依 ticket 實作與修正，避免高價值模型處理大量低階執行。</div>
           </div>
           <div class="arrow">→</div>
           <div class="step">
-            <h3>3. Louis_PM Review</h3>
-            <div class="muted">回到 GPT-5.4 做驗收，確認是否符合 acceptance criteria、能否 merge。</div>
+            <strong>3. Louis_PM Review</strong>
+            <div class="muted">最後只做驗收與品質把關，統計總 token 與價格差。</div>
           </div>
         </div>
-      </div>
-
-      <div class="card span-6">
-        <h2 class="section-title">Token 比較</h2>
-        <div class="bars">
-          <div class="bar-row">
-            <div class="bar-label"><span>Baseline：全部丟給 GPT-5.4</span><span>18,500</span></div>
-            <div class="bar"><div class="fill baseline"></div></div>
-          </div>
-          <div class="bar-row">
-            <div class="bar-label"><span>Routed：PM → SA → PM</span><span>10,050</span></div>
-            <div class="bar"><div class="fill routed"></div></div>
-          </div>
-        </div>
-        <p class="muted" style="margin-top:16px;">
-          這個 demo 假設需求有一定模糊度，若直接用 GPT-5.4 端到端處理，會吃掉大量澄清、重試、修正與 review token。Routing 後，把高價值判斷集中在 PM，把大量執行移到 SA，可明顯降低高單價 token 的佔比。
-        </p>
-      </div>
-
-      <div class="card span-6">
-        <h2 class="section-title">為什麼會省？</h2>
-        <ul class="list">
-          <li><b>先規格化再執行：</b>降低 SA 腦補需求、減少回頭補問。</li>
-          <li><b>高單價模型只做高價值工作：</b>GPT-5.4 不再負責所有低階執行。</li>
-          <li><b>輸入格式標準化：</b>ticket 統一後，執行 prompt 更短、更穩。</li>
-          <li><b>review 集中化：</b>不是每一步都叫 GPT 救火，而是最後做一次高品質審查。</li>
-          <li><b>來回輪數下降：</b>減少重餵大包 context 的次數。</li>
-        </ul>
       </div>
 
       <div class="card span-12">
-        <h2 class="section-title">這個一頁式網頁任務，怎麼被兩隻 agent 完成</h2>
-        <table class="table">
-          <thead>
-            <tr>
-              <th>階段</th>
-              <th>Agent</th>
-              <th>工作內容</th>
-              <th>預估 Token</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>需求分析</td>
-              <td><span class="pill pm">Louis_PM</span></td>
-              <td>把 boss 的要求整理成一頁式 landing page ticket：需展示流程、token 比較、省多少、為什麼省、可點擊查看成品。</td>
-              <td>2,800</td>
-            </tr>
-            <tr>
-              <td>頁面實作</td>
-              <td><span class="pill sa">Louis_SA</span></td>
-              <td>根據 ticket 實作 HTML/CSS 單頁頁面，整理版面、數字、流程區塊與可讀性。</td>
-              <td>4,500</td>
-            </tr>
-            <tr>
-              <td>驗收/修改</td>
-              <td><span class="pill review">Louis_PM</span></td>
-              <td>檢查是否符合需求：一頁式、解釋原因、給出可展示成品連結。</td>
-              <td>2,750</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <div class="card span-8">
-        <h2 class="section-title">示範 Ticket（PM 會產出的內容）</h2>
-        <p><b>Title:</b> Build a one-page web demo for dual-agent token savings</p>
-        <p><b>Goal:</b> 用視覺化方式展示 PM → SA → PM review workflow，並量化說明相較於全 GPT-5.4 模式，token 為何較省、約省多少。</p>
-        <p><b>Acceptance Criteria:</b></p>
-        <ul class="list">
-          <li>頁面需是一頁式、可直接打開觀看</li>
-          <li>需顯示 workflow、token 比較、省多少、為什麼省</li>
-          <li>需明確標出 Louis_PM 與 Louis_SA 的角色</li>
-          <li>需能作為向 boss demo 的簡報型頁面</li>
-        </ul>
-      </div>
-
-      <div class="card span-4">
-        <h2 class="section-title">你可以怎麼驗證</h2>
-        <ul class="list">
-          <li>先讓 PM 接原始模糊需求</li>
-          <li>把 PM 產出的 ticket 丟給 SA</li>
-          <li>統計兩邊實際 session token</li>
-          <li>對比「同需求全交給 GPT-5.4」的 token 使用量</li>
-          <li>把數字更新到這頁即可變成真實報表</li>
-        </ul>
+        <h2>任務紀錄</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Task</th>
+                <th>正常流程</th>
+                <th>Louis_PM-only</th>
+                <th>多花 token</th>
+                <th>多花價格</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="recordsBody"></tbody>
+          </table>
+        </div>
       </div>
     </section>
-
-    <div class="footer">
-      Demo file: <code>agent-routing-demo/index.html</code> · 目前數字為 demo baseline，用來驗證 workflow 與展示方式；若你要，我下一步可以把它升級成「讀實際 session/token 資料」的版本。
-    </div>
   </div>
+
+  <script>
+    const STORAGE_KEY = 'ai-agent-token-dashboard-v1';
+    let records = [];
+    let editingId = null;
+
+    const els = {
+      taskName: document.getElementById('taskName'),
+      pricePer1k: document.getElementById('pricePer1k'),
+      normalInput: document.getElementById('normalInput'),
+      normalOutput: document.getElementById('normalOutput'),
+      pmInput: document.getElementById('pmInput'),
+      pmOutput: document.getElementById('pmOutput'),
+      saveBtn: document.getElementById('saveBtn'),
+      seedBtn: document.getElementById('seedBtn'),
+      exportBtn: document.getElementById('exportBtn'),
+      clearBtn: document.getElementById('clearBtn'),
+      recordsBody: document.getElementById('recordsBody'),
+      totalNormalTokens: document.getElementById('totalNormalTokens'),
+      totalPmTokens: document.getElementById('totalPmTokens'),
+      extraTokens: document.getElementById('extraTokens'),
+      extraCost: document.getElementById('extraCost'),
+      normalBar: document.getElementById('normalBar'),
+      pmBar: document.getElementById('pmBar'),
+      normalBarLabel: document.getElementById('normalBarLabel'),
+      pmBarLabel: document.getElementById('pmBarLabel'),
+      summaryText: document.getElementById('summaryText')
+    };
+
+    function num(value) {
+      return Number(value || 0);
+    }
+
+    function fmtInt(value) {
+      return Math.round(value).toLocaleString('en-US');
+    }
+
+    function fmtMoney(value) {
+      return '$' + Number(value || 0).toFixed(2);
+    }
+
+    function saveStorage() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+    }
+
+    function loadStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        records = raw ? JSON.parse(raw) : [];
+      } catch {
+        records = [];
+      }
+    }
+
+    function resetForm() {
+      editingId = null;
+      els.taskName.value = '';
+      els.pricePer1k.value = '';
+      els.normalInput.value = '';
+      els.normalOutput.value = '';
+      els.pmInput.value = '';
+      els.pmOutput.value = '';
+      els.saveBtn.textContent = '新增紀錄';
+    }
+
+    function getFormRecord() {
+      const task = els.taskName.value.trim();
+      if (!task) {
+        alert('請先輸入 task 名稱');
+        return null;
+      }
+      const normalTotal = num(els.normalInput.value) + num(els.normalOutput.value);
+      const pmTotal = num(els.pmInput.value) + num(els.pmOutput.value);
+      const pricePer1k = num(els.pricePer1k.value);
+      const extraToken = pmTotal - normalTotal;
+      const extraCost = (extraToken / 1000) * pricePer1k;
+
+      return {
+        id: editingId || Date.now(),
+        task,
+        pricePer1k,
+        normalInput: num(els.normalInput.value),
+        normalOutput: num(els.normalOutput.value),
+        normalTotal,
+        pmInput: num(els.pmInput.value),
+        pmOutput: num(els.pmOutput.value),
+        pmTotal,
+        extraToken,
+        extraCost
+      };
+    }
+
+    function renderTable() {
+      if (!records.length) {
+        els.recordsBody.innerHTML = '<tr><td colspan="7" class="muted">尚無紀錄</td></tr>';
+        return;
+      }
+      els.recordsBody.innerHTML = records.map((r, idx) => `
+        <tr>
+          <td>${idx + 1}</td>
+          <td><strong>${r.task}</strong><br><span class="pill">$${Number(r.pricePer1k).toFixed(4)} / 1K</span></td>
+          <td>${fmtInt(r.normalTotal)}<br><span class="muted">in ${fmtInt(r.normalInput)} / out ${fmtInt(r.normalOutput)}</span></td>
+          <td>${fmtInt(r.pmTotal)}<br><span class="muted">in ${fmtInt(r.pmInput)} / out ${fmtInt(r.pmOutput)}</span></td>
+          <td class="${r.extraToken > 0 ? 'warn' : 'good'}">${fmtInt(r.extraToken)}</td>
+          <td class="${r.extraCost > 0 ? 'warn' : 'good'}">${fmtMoney(r.extraCost)}</td>
+          <td>
+            <button class="secondary" onclick="editRecord(${r.id})">編輯</button>
+            <button class="danger" onclick="deleteRecord(${r.id})">刪除</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function renderSummary() {
+      const totalNormal = records.reduce((sum, r) => sum + num(r.normalTotal), 0);
+      const totalPm = records.reduce((sum, r) => sum + num(r.pmTotal), 0);
+      const totalExtraToken = records.reduce((sum, r) => sum + num(r.extraToken), 0);
+      const totalExtraCost = records.reduce((sum, r) => sum + num(r.extraCost), 0);
+
+      els.totalNormalTokens.textContent = fmtInt(totalNormal);
+      els.totalPmTokens.textContent = fmtInt(totalPm);
+      els.extraTokens.textContent = fmtInt(totalExtraToken);
+      els.extraCost.textContent = fmtMoney(totalExtraCost);
+
+      const max = Math.max(totalNormal, totalPm, 1);
+      els.normalBar.style.width = ((totalNormal / max) * 100).toFixed(1) + '%';
+      els.pmBar.style.width = ((totalPm / max) * 100).toFixed(1) + '%';
+      els.normalBarLabel.textContent = fmtInt(totalNormal);
+      els.pmBarLabel.textContent = fmtInt(totalPm);
+
+      if (!records.length) {
+        els.summaryText.textContent = '尚無資料，請先新增紀錄或載入 demo 資料。';
+        return;
+      }
+
+      const diffPct = totalNormal === 0 ? 0 : ((totalExtraToken / totalNormal) * 100);
+      els.summaryText.textContent = totalExtraToken > 0
+        ? `若全部任務都由 Louis_PM 開發，目前累計會多花 ${fmtInt(totalExtraToken)} tokens，約多 ${fmtMoney(totalExtraCost)}，相當於比正常流程高 ${diffPct.toFixed(1)}%。`
+        : `目前資料顯示 Louis_PM-only 沒有比正常流程更貴，請確認輸入數據是否合理。`;
+    }
+
+    function renderAll() {
+      renderTable();
+      renderSummary();
+      saveStorage();
+    }
+
+    function seedDemo() {
+      records = [
+        {
+          id: 1,
+          task: '一頁式 landing page',
+          pricePer1k: 0.03,
+          normalInput: 2200,
+          normalOutput: 1300,
+          normalTotal: 3500,
+          pmInput: 4200,
+          pmOutput: 2100,
+          pmTotal: 6300,
+          extraToken: 2800,
+          extraCost: 0.084
+        },
+        {
+          id: 2,
+          task: 'Dashboard UI 調整',
+          pricePer1k: 0.03,
+          normalInput: 1800,
+          normalOutput: 900,
+          normalTotal: 2700,
+          pmInput: 3500,
+          pmOutput: 1700,
+          pmTotal: 5200,
+          extraToken: 2500,
+          extraCost: 0.075
+        },
+        {
+          id: 3,
+          task: '驗收與修正',
+          pricePer1k: 0.03,
+          normalInput: 1200,
+          normalOutput: 800,
+          normalTotal: 2000,
+          pmInput: 2500,
+          pmOutput: 1100,
+          pmTotal: 3600,
+          extraToken: 1600,
+          extraCost: 0.048
+        }
+      ];
+      resetForm();
+      renderAll();
+    }
+
+    window.editRecord = function(id) {
+      const r = records.find(item => item.id === id);
+      if (!r) return;
+      editingId = id;
+      els.taskName.value = r.task;
+      els.pricePer1k.value = r.pricePer1k;
+      els.normalInput.value = r.normalInput;
+      els.normalOutput.value = r.normalOutput;
+      els.pmInput.value = r.pmInput;
+      els.pmOutput.value = r.pmOutput;
+      els.saveBtn.textContent = '更新紀錄';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    window.deleteRecord = function(id) {
+      if (!confirm('確定要刪除這筆紀錄嗎？')) return;
+      records = records.filter(item => item.id !== id);
+      if (editingId === id) resetForm();
+      renderAll();
+    };
+
+    els.saveBtn.addEventListener('click', () => {
+      const record = getFormRecord();
+      if (!record) return;
+      if (editingId) {
+        records = records.map(item => item.id === editingId ? record : item);
+      } else {
+        records.unshift(record);
+      }
+      resetForm();
+      renderAll();
+    });
+
+    els.seedBtn.addEventListener('click', seedDemo);
+
+    els.exportBtn.addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(records, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'token-records.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    els.clearBtn.addEventListener('click', () => {
+      if (!confirm('確定要清空全部資料嗎？')) return;
+      records = [];
+      resetForm();
+      renderAll();
+    });
+
+    loadStorage();
+    renderAll();
+  </script>
 </body>
 </html>
