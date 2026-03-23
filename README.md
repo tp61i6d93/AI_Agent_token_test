@@ -1,17 +1,14 @@
 # AI Agent Token Test
 
-這個版本改為直接展示：
+這個版本改成更詳細的 PM / SA breakdown 頁面，內容包含：
 
-- 本次 `Louis_PM` session 的實測 token usage
-- 目前使用的 model
-- 若整個任務都由 `Louis_PM` 自己開發時的額外 token / 成本估算
+- Louis_PM 使用的模型與實測 token
+- Louis_SA 使用的模型與估算 token
+- 分工模式下的總 token
+- 若全部都由 Louis_PM 開發時的總 token
+- 總共省下多少 token 與節省比例
 
-## Current basis
+## Data note
 
-目前頁面使用的實測值來自當下 session status：
-
-- Model: `openai-codex/gpt-5.4`
-- Input tokens: `23k`
-- Output tokens: `562`
-
-> 注意：頁面中的「若全部都由 Louis_PM 開發」屬於估算值，不是 provider 帳單原始數據。
+- PM token：來自目前 session status 的實測值
+- SA token：目前先以估算值呈現，因為沒有實際 SA session usage log

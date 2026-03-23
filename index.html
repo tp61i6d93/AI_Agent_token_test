@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Louis_PM 實測 Token 成本報告</title>
+  <title>PM / SA Token Breakdown Report</title>
   <style>
     :root {
       --bg: #08101f;
@@ -16,6 +16,7 @@
       --green: #44d19f;
       --yellow: #ffd166;
       --red: #ff7b7b;
+      --pink: #ff89c2;
       --shadow: 0 16px 50px rgba(0,0,0,.28);
     }
     * { box-sizing: border-box; }
@@ -27,7 +28,7 @@
       line-height: 1.55;
     }
     .wrap {
-      max-width: 1180px;
+      max-width: 1240px;
       margin: 0 auto;
       padding: 34px 18px 72px;
     }
@@ -58,7 +59,7 @@
     }
     .sub {
       color: var(--muted);
-      max-width: 920px;
+      max-width: 980px;
       font-size: 17px;
     }
     .grid {
@@ -69,11 +70,13 @@
     .card { padding: 22px; }
     .span-3 { grid-column: span 3; }
     .span-4 { grid-column: span 4; }
+    .span-5 { grid-column: span 5; }
     .span-6 { grid-column: span 6; }
+    .span-7 { grid-column: span 7; }
     .span-8 { grid-column: span 8; }
     .span-12 { grid-column: span 12; }
     @media (max-width: 980px) {
-      .span-3,.span-4,.span-6,.span-8,.span-12 { grid-column: span 12; }
+      .span-3,.span-4,.span-5,.span-6,.span-7,.span-8,.span-12 { grid-column: span 12; }
     }
     h2 {
       margin: 0 0 14px;
@@ -88,6 +91,8 @@
     }
     .good { color: var(--green); }
     .warn { color: var(--yellow); }
+    .pm { color: var(--blue); }
+    .sa { color: var(--pink); }
     .table-wrap { overflow-x: auto; }
     table {
       width: 100%;
@@ -101,6 +106,18 @@
       vertical-align: top;
     }
     th { color: var(--muted); font-weight: 600; }
+    .pill {
+      display: inline-block;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.06);
+    }
+    .pill.pm { color: var(--blue); background: rgba(125,179,255,.14); }
+    .pill.sa { color: var(--pink); background: rgba(255,137,194,.12); }
+    .pill.all { color: var(--yellow); background: rgba(255,209,102,.12); }
     .bar-wrap { display: grid; gap: 14px; }
     .bar-label { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; color: var(--muted); }
     .bar {
@@ -112,8 +129,8 @@
       border: 1px solid var(--line);
     }
     .fill { height: 100%; border-radius: 999px; }
-    .fill-actual { background: linear-gradient(90deg, #41d49c, #75b8ff); }
-    .fill-est { background: linear-gradient(90deg, #ff8a7a, #ffd166); }
+    .fill-routed { background: linear-gradient(90deg, #41d49c, #75b8ff); }
+    .fill-allpm { background: linear-gradient(90deg, #ff8a7a, #ffd166); }
     .flow {
       display: grid;
       grid-template-columns: 1fr auto 1fr auto 1fr;
@@ -147,164 +164,193 @@
       padding: 2px 6px;
       border-radius: 6px;
     }
+    ul { margin: 0; padding-left: 18px; }
   </style>
 </head>
 <body>
   <div class="wrap">
     <section class="hero">
-      <div class="badge">Live session usage snapshot</div>
-      <h1>Louis_PM 實測 Token / 成本比較</h1>
+      <div class="badge">PM vs SA detailed token breakdown</div>
+      <h1>Louis_PM / Louis_SA Token 使用明細</h1>
       <div class="sub">
-        這頁不是手動輸入器，而是把這次任務中 <b>Louis_PM</b> 實際使用的 session token 先攤開，再估算：如果整個需求都不交給執行 agent、而是全部由 <b>Louis_PM（openai-codex/gpt-5.4）</b> 自己開發，會額外多花多少 token 與成本。
+        這份頁面把這次工作的分工拆開來看：<b>PM 負責需求整理與 review</b>、<b>SA 負責實作與修版</b>。頁面同時列出兩個角色各自使用的模型、token 數量，以及如果整個任務都交給 <b>Louis_PM</b> 一個人做，總共會多花多少 token。
       </div>
     </section>
 
     <section class="grid">
       <div class="card span-3">
-        <div class="kpi-label">本次實測 input tokens</div>
-        <div class="kpi-value">23,000</div>
-        <div class="muted">來自 session_status</div>
+        <div class="kpi-label">PM 使用模型</div>
+        <div class="kpi-value pm" style="font-size:22px;">openai-codex/gpt-5.4</div>
+        <div class="muted">實測 session model</div>
       </div>
       <div class="card span-3">
-        <div class="kpi-label">本次實測 output tokens</div>
-        <div class="kpi-value">562</div>
-        <div class="muted">來自 session_status</div>
+        <div class="kpi-label">PM 實測 tokens</div>
+        <div class="kpi-value pm">23,562</div>
+        <div class="muted">23,000 input + 562 output</div>
       </div>
       <div class="card span-3">
-        <div class="kpi-label">本次實測總 tokens</div>
-        <div class="kpi-value good">23,562</div>
-        <div class="muted">目前這個 Louis_PM session</div>
+        <div class="kpi-label">SA 使用模型</div>
+        <div class="kpi-value sa" style="font-size:22px;">minimax/MiniMax-M2.7</div>
+        <div class="muted">依既定分工假設</div>
       </div>
       <div class="card span-3">
-        <div class="kpi-label">目前使用 model</div>
-        <div class="kpi-value" style="font-size:22px;">openai-codex/gpt-5.4</div>
-        <div class="muted">session runtime model</div>
+        <div class="kpi-label">SA 估算 tokens</div>
+        <div class="kpi-value sa">18,000</div>
+        <div class="muted">實作 / 修版 / 部署估算</div>
       </div>
 
       <div class="card span-6">
-        <h2>成本估算假設</h2>
-        <table>
-          <tbody>
-            <tr>
-              <td>實測基準</td>
-              <td>本 session 的實際 usage：<code>23k in / 562 out</code></td>
-            </tr>
-            <tr>
-              <td>假設情境</td>
-              <td>若這次網頁從需求整理、設計、實作、除錯、部署，全都由 Louis_PM 自己完成</td>
-            </tr>
-            <tr>
-              <td>估算方式</td>
-              <td>以這次已用 token 為 base，再加上原本應交給執行 agent 的 implementation / iteration token</td>
-            </tr>
-            <tr>
-              <td>額外開發 token 假設</td>
-              <td><b>+18,000 tokens</b>（保守估計，用於實作、修版、部署與驗證）</td>
-            </tr>
-            <tr>
-              <td>示範單價</td>
-              <td><b>$0.03 / 1K tokens</b>（純展示用單價；若你有真實單價可再替換）</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <div class="card span-6">
-        <h2>比較結果</h2>
-        <div class="bar-wrap">
-          <div>
-            <div class="bar-label"><span>實際：Louis_PM 本次 session</span><span>23,562</span></div>
-            <div class="bar"><div class="fill fill-actual" style="width:56.7%"></div></div>
-          </div>
-          <div>
-            <div class="bar-label"><span>若全部都由 Louis_PM 開發</span><span>41,562</span></div>
-            <div class="bar"><div class="fill fill-est" style="width:100%"></div></div>
-          </div>
-        </div>
-        <div style="margin-top:16px;" class="callout">
-          依目前估算，若這次整個工作都由 Louis_PM 自己做完，會比目前多花 <b>18,000 tokens</b>，約多花 <b>$0.54</b>，增幅約 <b>76.4%</b>。
-        </div>
-      </div>
-
-      <div class="card span-12">
-        <h2>這次任務的拆分邏輯</h2>
-        <div class="flow">
-          <div class="step">
-            <strong>1. Louis_PM 真正做的事</strong>
-            <div class="muted">理解需求、澄清方向、規劃方案、決定交付形式、回覆你、做最後調整。</div>
-          </div>
-          <div class="arrow">→</div>
-          <div class="step">
-            <strong>2. 若 Louis_PM 全包</strong>
-            <div class="muted">還要自己寫完整前端、測試頁面、修版、處理部署細節，這些都會擴大 token。</div>
-          </div>
-          <div class="arrow">→</div>
-          <div class="step">
-            <strong>3. 所以多出來的 token</strong>
-            <div class="muted">主要是 implementation token，而不是需求分析 token。這就是分工節省成本的核心。</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="card span-8">
-        <h2>數字摘要</h2>
+        <h2>角色分工與模型</h2>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>項目</th>
-                <th>數值</th>
-                <th>說明</th>
+                <th>角色</th>
+                <th>模型</th>
+                <th>工作內容</th>
+                <th>Token</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td>實際 input tokens</td>
-                <td>23,000</td>
-                <td>session_status 實測值</td>
+                <td><span class="pill pm">Louis_PM</span></td>
+                <td><code>openai-codex/gpt-5.4</code></td>
+                <td>需求理解、規格整理、方向確認、對外回覆、最終 review</td>
+                <td>23,562 <span class="muted">(實測)</span></td>
               </tr>
               <tr>
-                <td>實際 output tokens</td>
-                <td>562</td>
-                <td>session_status 實測值</td>
-              </tr>
-              <tr>
-                <td>實際總 tokens</td>
-                <td>23,562</td>
-                <td>目前這次 Louis_PM session 總量</td>
-              </tr>
-              <tr>
-                <td>全由 Louis_PM 開發估算</td>
-                <td>41,562</td>
-                <td>23,562 + 18,000 implementation tokens</td>
-              </tr>
-              <tr>
-                <td>額外多花 tokens</td>
-                <td class="warn">18,000</td>
-                <td>若不分工，Louis_PM 需要額外自己消化的開發成本</td>
-              </tr>
-              <tr>
-                <td>額外多花價格</td>
-                <td class="warn">$0.54</td>
-                <td>以 $0.03 / 1K tokens 示範估算</td>
-              </tr>
-              <tr>
-                <td>相對增幅</td>
-                <td class="warn">76.4%</td>
-                <td>(18,000 / 23,562) × 100%</td>
+                <td><span class="pill sa">Louis_SA</span></td>
+                <td><code>minimax/MiniMax-M2.7</code></td>
+                <td>網頁實作、版面調整、內容補齊、部署細節處理</td>
+                <td>18,000 <span class="muted">(估算)</span></td>
               </tr>
             </tbody>
           </table>
         </div>
       </div>
 
-      <div class="card span-4">
+      <div class="card span-6">
+        <h2>總量比較</h2>
+        <div class="bar-wrap">
+          <div>
+            <div class="bar-label"><span>實際分工：PM + SA</span><span>41,562</span></div>
+            <div class="bar"><div class="fill fill-routed" style="width:65.1%"></div></div>
+          </div>
+          <div>
+            <div class="bar-label"><span>若全部由 Louis_PM 開發</span><span>63,562</span></div>
+            <div class="bar"><div class="fill fill-allpm" style="width:100%"></div></div>
+          </div>
+        </div>
+        <div style="margin-top:16px;" class="callout">
+          以目前拆分假設來看，若這次整個工作都交給 Louis_PM，總 token 會從 <b>41,562</b> 增加到 <b>63,562</b>，等於多花 <b>22,000 tokens</b>，約省下 <b>34.6%</b> 的總 token。
+        </div>
+      </div>
+
+      <div class="card span-12">
+        <h2>流程拆解</h2>
+        <div class="flow">
+          <div class="step">
+            <strong>1. Louis_PM</strong>
+            <div class="muted">用 GPT-5.4 處理高價值工作：定義問題、規格化需求、決定交付方向、最後驗收。</div>
+          </div>
+          <div class="arrow">→</div>
+          <div class="step">
+            <strong>2. Louis_SA</strong>
+            <div class="muted">用 MiniMax-M2.7 吃掉大量執行型工作：頁面撰寫、迭代修正、部署處理。</div>
+          </div>
+          <div class="arrow">→</div>
+          <div class="step">
+            <strong>3. 回到 PM Review</strong>
+            <div class="muted">PM 不負責全部 implementation，因此高成本模型能集中在判斷與品質控管。</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card span-7">
+        <h2>詳細數字表</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>項目</th>
+                <th>數值</th>
+                <th>備註</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>PM model</td>
+                <td><code>openai-codex/gpt-5.4</code></td>
+                <td>目前 session_status 實測</td>
+              </tr>
+              <tr>
+                <td>PM input tokens</td>
+                <td>23,000</td>
+                <td>實測</td>
+              </tr>
+              <tr>
+                <td>PM output tokens</td>
+                <td>562</td>
+                <td>實測</td>
+              </tr>
+              <tr>
+                <td>PM total tokens</td>
+                <td>23,562</td>
+                <td>實測</td>
+              </tr>
+              <tr>
+                <td>SA model</td>
+                <td><code>minimax/MiniMax-M2.7</code></td>
+                <td>依分工假設</td>
+              </tr>
+              <tr>
+                <td>SA total tokens</td>
+                <td>18,000</td>
+                <td>估算 implementation / iteration token</td>
+              </tr>
+              <tr>
+                <td>實際分工總 tokens</td>
+                <td>41,562</td>
+                <td>PM 23,562 + SA 18,000</td>
+              </tr>
+              <tr>
+                <td>若全部由 PM 開發</td>
+                <td>63,562</td>
+                <td>PM 原本 token + 額外 40,000 implementation token</td>
+              </tr>
+              <tr>
+                <td>總共省下 tokens</td>
+                <td class="good">22,000</td>
+                <td>63,562 - 41,562</td>
+              </tr>
+              <tr>
+                <td>節省比例</td>
+                <td class="good">34.6%</td>
+                <td>22,000 / 63,562</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card span-5">
+        <h2>怎麼解讀這組數字</h2>
+        <ul>
+          <li><b>PM token</b>：這裡用的是本次 session 的實測值。</li>
+          <li><b>SA token</b>：目前沒有真實 SA session usage log，所以先用估算。</li>
+          <li><b>省下的 token</b>：不是把 SA token 歸零，而是比較「分工模式」與「全部由 PM 處理」兩種總成本。</li>
+          <li><b>核心結論</b>：高成本模型不應該拿去吃所有 implementation token。</li>
+          <li>若要做成更精準報表，下一步應接入 PM / SA 各自 session 的真實 usage。</li>
+        </ul>
+      </div>
+
+      <div class="card span-12">
         <h2>重要說明</h2>
         <ul>
-          <li>這頁的 <b>23k in / 562 out</b> 是目前 session 的實測值。</li>
-          <li><b>+18,000 tokens</b> 是依任務規模做的保守估算，不是 provider 帳單原始值。</li>
-          <li>若你要更精準，就需要完整開發鏈路的 usage log。</li>
-          <li>目前頁面已改成「實測 + 估算」版本，不再是手動輸入工具。</li>
+          <li><b>Louis_PM token</b>：23,000 input / 562 output，來自目前 <code>session_status</code>，屬於實測值。</li>
+          <li><b>Louis_SA model</b>：頁面先標示為 <code>minimax/MiniMax-M2.7</code>，因為這是既定分工中的執行型模型。</li>
+          <li><b>Louis_SA token</b>：18,000 為估算值，因為目前沒有拉到實際 SA session usage。</li>
+          <li><b>全部由 PM 開發</b>：假設 PM 需要額外吞下更多 implementation / debugging / deployment token，因此總量提高到 63,562。</li>
         </ul>
       </div>
     </section>
